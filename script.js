@@ -739,7 +739,7 @@ function stock() {
 projects.cov = [
   "Portfolio Risk & Covariance Analytics",
   "Portfolio-Risk-and-Covariance-Analytics-System",
-  "How much risk do I miss when I look at stocks one at a time? This calculator uses all 60 monthly observations and all three portfolios from our Oracle sample database.",
+  `We built an Oracle database to investigate how stocks move together and what that means for portfolio risk. This calculator uses all 60 monthly observations and all three portfolios from our sample data.`,
   `<h3>How the database builds the result</h3>
 ${notes([
   [
@@ -865,7 +865,7 @@ function route() {
     cov: "qrp",
   }[key];
   $("#detail").innerHTML =
-    `<div class="heading"><a href="#work">← Selected work</a><a href="${github + repo}">Source code ↗</a></div><h1>${name}<span>.</span></h1><p>${lead}</p><div class="panel"></div>${body}<a class="row" style="margin-top:46px" href="#${next}">Next project · ${projects[next][0]} →</a>`;
+    `<div class="heading"><a href="#work">← Selected work</a><a href="${github + repo}">Source code ↗</a></div><h1>${name}<span>.</span></h1>${key === "cov" ? `<p><small>Group project</small><br>Built by Sohail Rasul, <a style="text-decoration:underline;text-underline-offset:4px" href="https://www.linkedin.com/in/sumay-s-gaitonde-72a646330/">Sumay S. Gaitonde ↗</a> and <a style="text-decoration:underline;text-underline-offset:4px" href="https://www.linkedin.com/in/aditya-srinidhi-mit/">Aditya Srinidhi ↗</a>.</p>` : ""}<p>${lead}</p><div class="panel"></div>${body}<a class="row" style="margin-top:46px" href="#${next}">Next project · ${projects[next][0]} →</a>`;
   if (key === "book") orderBook();
   else if (key === "risk") explorer();
   else if (key === "stock") stock();
